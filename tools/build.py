@@ -237,6 +237,12 @@ pages['tangram'] = page(
     section('01', 'Overview', 'From a portable disc to a desktop timer.', [
         'Tangram is a compact physical productivity tool that folds from a portable disc into a focused desktop timer. A rotating control ring, a folding body and tactile interaction create a distraction-free way to manage focus time, and to stay aware of the world you’re working across.'])
     + '<ul class="tags">' + ''.join(f'<li>{e(t)}</li>' for t in tags) + '</ul>'
+    # product film: landscape cut on desktop, vertical cut on phones; only the visible one loads
+    + '<div class="figs full film"><figure class="fd"><video data-src="img/tangram/film-desktop.mp4" poster="img/tangram/film-desktop-poster.webp" muted loop playsinline controls preload="none" width="1600" height="900" aria-label="Tangram product film"></video></figure>'
+      '<figure class="fm"><video data-src="img/tangram/film-mobile.mp4" poster="img/tangram/film-mobile-poster.webp" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="Tangram product film"></video></figure></div>'
+    + """<style>.film .fm{display:none}@media(max-width:760px){.film .fd{display:none}.film .fm{display:block}.film video{max-height:none}}</style>
+<script>{const v=document.querySelector(matchMedia('(max-width:760px)').matches?'.film .fm video':'.film .fd video');v.src=v.dataset.src;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.4}).observe(v);}</script>"""
     + section('02', 'Concept', 'The problem with time, for people who work everywhere.', [
         'For digital nomads, time isn’t a fixed schedule; it’s a moving overlap of zones. Existing tools separate time tracking from time-zone awareness, forcing constant mental math.'])
     + '<ol class="ins">' + ''.join(f'<li><span>{n}</span><b>{e(t)}</b><p>{e(b)}</p></li>' for n, t, b in ins) + '</ol>'
